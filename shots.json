@@ -1,0 +1,9 @@
+{
+  "note": "Each screenshot is the game itself staged with ?shot=<name>: game/src/shots.js plays the real story to that moment with the same clicks and choices a player makes. Captured at 1280x720 from the #stage canvas.",
+  "shots": [
+    { "file": "screenshots/1-cover.jpg", "url": "index.html?shot=cover" },
+    { "file": "screenshots/2-lamp-room.jpg", "url": "index.html?shot=lamp" },
+    { "file": "screenshots/3-marrow-remembers.jpg", "url": "index.html?shot=choice" },
+    { "file": "screenshots/4-ending.jpg", "url": "index.html?shot=ending" }
+  ]
+}
