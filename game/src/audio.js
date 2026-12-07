@@ -98,6 +98,19 @@ export function playSound(name) {
       noiseBurst(t, 0.6, 0.5, 600);
       for (const [f, d] of [[523, 0], [659, 0.15], [784, 0.3], [1046, 0.45]]) tone(f, t + d, 1.4, 'triangle', 0.14);
       break;
+    case 'nope':
+      // A soft two-note shrug for an item that does not fit.
+      tone(330, t, 0.12, 'triangle', 0.14, 300);
+      tone(247, t + 0.11, 0.18, 'triangle', 0.12, 220);
+      break;
+    case 'door':
+      noiseBurst(t, 0.18, 0.35, 300);
+      tone(140, t + 0.05, 0.3, 'sine', 0.12, 90);
+      break;
+    case 'hint':
+      tone(784, t, 0.2, 'sine', 0.08);
+      tone(1046, t + 0.1, 0.3, 'sine', 0.06);
+      break;
     case 'step':
       noiseBurst(t, 0.05, 0.12, 400);
       break;

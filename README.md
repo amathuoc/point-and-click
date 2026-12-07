@@ -10,7 +10,7 @@ The keeper is away, the lighthouse lamp is dead, and the night ferry *Halcyon* i
 
 Marrow remembers how you treat him. Ring the harbour bell in his ear or pinch his supper and he will make you answer for it before he lends his ember; his greetings, his menu of questions and the ending's epilogue all change with what you did.
 
-**Controls:** left-click to walk, take, talk and use · right-click to look · 1-5 to hold an item, then click where to use it · Tab / Shift+Tab to cycle hotspots, Enter to use, L to look · H to show every hotspot · Space or Enter to hurry dialogue · R to replay from the ending.
+**Controls:** left-click to walk, take, talk and use · right-click to look · 1-5 to hold an item, then click where to use it · Tab / Shift+Tab to cycle hotspots, Enter to use, L to look · Home / End to jump to the first or last hotspot · H to show every hotspot · ? or Q for a nudge from Odile · Space or Enter to hurry dialogue · R to replay from the ending.
 
 **Source layout (game/src/):** `main.js` boot and frame loop · `game.js` walking, clicks, items, rooms · `story.js` every interaction, Marrow's memory and the epilogue · `dialogue.js` lines and choices · `scenes.js` hotspots and the live parts of each room · `backdrops.js` the painted rooms · `actors.js` Odile, Marrow and Sixpence · `items.js` inventory items and icons · `ui.js` inventory strip, cursor, labels, title and ending cards · `render.js` frame drawing · `input.js` mouse and keyboard · `audio.js` synthesised sound · `paint.js` brush tools · `rng.js` seeded randomness · `shots.js` screenshot staging (`?shot=cover|lamp|choice|ending`), which also replays the whole story to its ending.
 

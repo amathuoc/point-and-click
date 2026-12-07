@@ -146,7 +146,11 @@ function look(game, spotId, say) {
     door: 'The lighthouse door. The lamp room is up a hundred and twelve steps.',
     stairs: 'The stairs, spiralling down to the wharf.',
     lamp: lampState(story),
-    gull: f.gullOnNest ? 'Sixpence, the gull, sitting on a nest of string and bottle caps. Under him, something brass winks.' : 'Sixpence, up on the far rafter, smug and full.',
+    gull: f.gullOnNest
+      ? (story.memory.triedGrabKey
+        ? 'Sixpence, guarding his nest and eyeing my pockets. Asking did not work. He looks like a gull who takes payment in fish.'
+        : 'Sixpence, the gull, sitting on a nest of string and bottle caps. Under him, something brass winks.')
+      : 'Sixpence, up on the far rafter, smug and full.',
     log: 'The keeper\'s logbook, open on the desk.',
     scope: 'The keeper\'s telescope, pointed at the Teeth.',
   };
@@ -345,7 +349,30 @@ function useItemOn(game, spotId, itemId, say, act) {
   };
   const key = `${spotId}:${itemId}`;
   if (answers[key]) return answers[key]();
+  act(() => game.sfx('nope'));
   say('odile', `The ${item.name} and that do not belong together.`);
+}
+
+/** Odile thinks aloud about what to do next (the ? key): one nudge, never the whole answer. */
+export function nextStepHint(game) {
+  const { story } = game;
+  const f = story.flags;
+  const m = story.memory;
+  if (f.lampLit) return 'The lamp is lit. Nothing left to do but watch the Halcyon come home.';
+  if (!m.talks && !m.readNotice) return 'Marrow knows everything on this wharf. And the noticeboard might say why tonight matters.';
+  if (!f.shedOpen && !game.has('key')) {
+    if (f.gullOnNest && game.has('herring')) return 'Sixpence would sell his own mother for supper, Marrow said. I have supper in my pocket.';
+    if (f.gullOnNest && f.herringOnRack) return m.askedAboutKey || m.triedGrabKey ? 'That gull wants a trade, and gulls trade in fish. There is one drying on the rack.' : 'The shed is locked. Who on this wharf collects shiny things? Marrow would know.';
+    return 'Someone has the keeper\'s key. Marrow might know who.';
+  }
+  if (!f.shedOpen) return 'A brass key stamped KEEPER, and a shed with a padlock stamped KEEPER.';
+  if (f.shelfFull) return 'The shed is open. The keeper kept his spare lamp kit inside.';
+  if (!f.lampWick || !f.lampOil) return 'Wick and oil go into the great lamp, up in the lamp room.';
+  if (!game.has('ember')) {
+    if (story.marrowMood === 'cross' && !m.apologised && !m.excused) return 'The matches are damp. Marrow\'s pipe never goes out, but he is cross with me. I may need to make amends.';
+    return 'The matches are damp. Marrow\'s pipe never goes out. Ask nicely.';
+  }
+  return 'Marrow\'s ember, the dressed lamp. Up the stairs, Odile.';
 }
 
 /** The ending's lines, each one a memory of how this night was played. */

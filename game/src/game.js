@@ -1,6 +1,6 @@
 // The game object: Odile's walking, what a click or key does, carrying items, changing rooms,
 // and lighting the lamp. Rendering lives in render.js and event wiring in input.js.
-import { newStory, interact, verbFor, epilogueLines } from './story.js';
+import { newStory, interact, verbFor, epilogueLines, nextStepHint } from './story.js';
 import { createDialogue, isBusy, advanceQueue, skipOrNext, chooseOption, choiceRects, queueLine, queueAction } from './dialogue.js';
 import { SCENES, liveHotspots, hotspotAt, clampToFloor } from './scenes.js';
 import { slotRects } from './ui.js';
@@ -36,6 +36,7 @@ export function createGame() {
   };
   game.sfx = (name) => playSound(name);
   game.goto = (scene) => {
+    playSound('door');
     game.fadeTo = scene;
     game.fade = 0.001;
   };
@@ -251,6 +252,17 @@ export function handleKey(game, key, shift) {
   }
   if (key === 'Escape') story.selected = null;
   if (key === 'h' || key === 'H') game.showHints = !game.showHints;
+  if (key === '?' || key === 'q' || key === 'Q') {
+    playSound('hint');
+    queueLine(d, 'odile', nextStepHint(game));
+    advanceQueue(d);
+    return;
+  }
+  // Home and End jump focus to the first and last hotspot.
+  if (key === 'Home' || key === 'End') {
+    game.focusIndex = key === 'Home' ? 0 : spots.length - 1;
+    return;
+  }
   const focused = spots[game.focusIndex];
   if ((key === 'Enter' || key === ' ') && focused) actOn(game, focused, 'use');
   if ((key === 'l' || key === 'L') && focused) actOn(game, focused, 'look');
